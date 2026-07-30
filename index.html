@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta
+    name="description"
+    content="Calculadora financeira básica para operações com valores em reais."
+  />
+
+  <title>Calculadora Financeira</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="container">
+    <section class="calculator" aria-labelledby="titulo">
+
+      <header>
+        <p class="eyebrow">Qualidade de Software</p>
+
+        <h1 id="titulo">Calculadora Financeira</h1>
+
+        <p class="subtitle">
+          Realize operações básicas com valores em reais.
+        </p>
+      </header>
+
+      <form id="calculatorForm" novalidate>
+
+        <div class="field-group">
+          <label for="valor1">Primeiro valor</label>
+
+          <div class="money-input">
+            <span aria-hidden="true">R$</span>
+
+            <input
+              type="text"
+              id="valor1"
+              inputmode="decimal"
+              placeholder="0,00"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <small class="error" id="erroValor1"></small>
+        </div>
+
+        <div class="field-group">
+          <label for="valor2">Segundo valor</label>
+
+          <div class="money-input">
+            <span aria-hidden="true">R$</span>
+
+            <input
+              type="text"
+              id="valor2"
+              inputmode="decimal"
+              placeholder="0,00"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <small class="error" id="erroValor2"></small>
+        </div>
+
+        <fieldset>
+          <legend>Escolha a operação</legend>
+
+          <div class="operations">
+
+            <button
+              type="button"
+              data-operation="soma"
+              aria-label="Somar"
+            >
+              +
+            </button>
+
+            <button
+              type="button"
+              data-operation="subtracao"
+              aria-label="Subtrair"
+            >
+              −
+            </button>
+
+            <button
+              type="button"
+              data-operation="multiplicacao"
+              aria-label="Multiplicar"
+            >
+              ×
+            </button>
+
+            <button
+              type="button"
+              data-operation="divisao"
+              aria-label="Dividir"
+            >
+              ÷
+            </button>
+
+          </div>
+        </fieldset>
+
+        <button
+          type="button"
+          id="limpar"
+          class="secondary"
+        >
+          Limpar
+        </button>
+
+      </form>
+
+      <section
+        class="result"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <span>Resultado</span>
+
+        <strong id="resultado">R$ 0,00</strong>
+
+        <p id="mensagem"></p>
+      </section>
+
+      <section
+        class="history"
+        aria-labelledby="historicoTitulo"
+      >
+        <div class="history-header">
+
+          <h2 id="historicoTitulo">Histórico</h2>
+
+          <button
+            type="button"
+            id="limparHistorico"
+            class="link-button"
+          >
+            Limpar histórico
+          </button>
+
+        </div>
+
+        <ul id="historico">
+          <li class="empty">
+            Nenhuma operação realizada.
+          </li>
+        </ul>
+
+      </section>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
